@@ -1,0 +1,32 @@
+[
+  {
+    "icon": "mdi-chart-line",
+    "title": "Taught by working traders",
+    "body": "Every instructor runs live capital. No reskinned YouTube content, no theoretical \"trainers\" who haven't placed an order in years."
+  },
+  {
+    "icon": "mdi-file-document-outline",
+    "title": "Real trade logs, not screenshots",
+    "body": "See real trades, broker statements, and how traders manage both winning and losing market situations."
+  },
+  {
+    "icon": "mdi-microphone-variant",
+    "title": "Live Q&A, not recorded monologues",
+    "body": "Every paid workshop ends with an open Q&A. Ask about your own trades, market views, and trading setup."
+  },
+  {
+    "icon": "mdi-play-box-multiple-outline",
+    "title": "Recordings & resources for life",
+    "body": "Watch again on your time. Templates, scripts, screener configs and trade journals shared as downloadables."
+  },
+  {
+    "icon": "mdi-rocket-launch-outline",
+    "title": "Direct access to Mynt & Zebu Algo",
+    "body": "Our broking, charting and algo platforms preview features and explore trading ideas during the workshop itself."
+  },
+  {
+    "icon": "mdi-shield-check-outline",
+    "title": "SEBI compliant. No gimmicks.",
+    "body": "No guaranteed return claims, no \"tips\" services, no unrealistic promises. Just structured education from a regulated broker."
+  }
+]

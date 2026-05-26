@@ -1,0 +1,351 @@
+/* =========================================================
+   Zebu Workshops — Global Stylesheet
+   Editorial / minimal style:
+   - Inter only (no display serif)
+   - Solid surfaces, no glass / no blur
+   - 1px borders > shadows
+   - Modest rounding (8–14px on surfaces, pill only on CTAs)
+   ========================================================= */
+
+/* ---------- 1. Design tokens ---------- */
+:root {
+  /* Brand palette */
+  --zebu-primary: #0B5FFF;
+  --zebu-primary-dark: #0846C2;
+  --zebu-primary-soft: #E7EEFF;
+
+  /* Surfaces */
+  --zebu-surface: #FFFFFF;
+  --zebu-cream: #F2F6FF;          /* soft blue tint for FAQ / Why / Upcoming / Footer */
+  --zebu-cream-strong: #DCE6FF;   /* slightly stronger blue tint for borders inside tinted sections */
+  --zebu-dark: #0B1F4D;           /* deep navy for active pills / accents */
+  --zebu-dark-2: #13265C;         /* dark card surface */
+  --zebu-dark-border: #1F3B7A;    /* hairline on dark */
+
+  /* Text */
+  --zebu-text: #0E1B33;
+  --zebu-text-muted: rgba(14, 27, 51, 0.62);
+  --zebu-text-on-dark: #FFFFFF;
+  --zebu-text-on-dark-muted: rgba(255, 255, 255, 0.66);
+
+  /* Borders */
+  --zebu-border: #E5E7EE;
+
+  /* Radii — kept modest */
+  --zebu-radius-sm: 6px;
+  --zebu-radius: 10px;
+  --zebu-radius-lg: 14px;
+
+  /* Single shadow utility (used sparingly) */
+  --zebu-shadow: 0 6px 24px rgba(11, 16, 32, 0.06);
+
+  /* Typography */
+  --zebu-font: 'Inter', system-ui, -apple-system, BlinkMacSystemFont,
+               'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* ---------- 2. Reset / base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #app {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 15px;
+}
+
+/* Laptop tier — typical 13-14" laptops sit at 1280-1440px and feel zoomed at 16px base */
+@media (max-width: 1440px) {
+  html { font-size: 14.5px; }
+}
+@media (max-width: 1200px) {
+  html { font-size: 14px; }
+}
+
+body {
+  font-family: var(--zebu-font);
+  font-feature-settings: 'cv11', 'ss01';
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  color: var(--zebu-text);
+  background: var(--zebu-surface);
+  line-height: 1.55;
+}
+
+.v-application,
+.v-application__wrap {
+  font-family: var(--zebu-font) !important;
+  background: transparent !important;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--zebu-font);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0;
+}
+
+p { margin: 0; }
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+a:hover { color: var(--zebu-primary); }
+
+img, svg { max-width: 100%; display: block; }
+
+::selection {
+  background: rgba(11, 95, 255, 0.18);
+  color: var(--zebu-dark);
+}
+
+/* ---------- 3. Section primitives ---------- */
+.zebu-section {
+  padding-block: clamp(40px, 4.8vw, 88px);
+}
+
+.zebu-section--cream {
+  background: var(--zebu-cream);
+  color: var(--zebu-text);
+}
+
+.zebu-section--dark {
+  background: var(--zebu-dark);
+  color: var(--zebu-text-on-dark);
+}
+
+.zebu-section--dark .text-muted,
+.zebu-section--dark .zebu-subheading,
+.zebu-section--dark .text-medium-emphasis,
+.zebu-section--dark .text-disabled,
+.zebu-card--dark .text-muted,
+.zebu-card--dark .text-medium-emphasis,
+.zebu-card--dark .text-disabled,
+.zebu-footer-dark .text-medium-emphasis,
+.zebu-footer-dark .text-caption {
+  color: var(--zebu-text-on-dark-muted) !important;
+}
+
+.zebu-section--dark a,
+.zebu-card--dark a,
+.zebu-footer-dark a {
+  color: rgba(255, 255, 255, 0.88);
+}
+.zebu-section--dark a:hover,
+.zebu-card--dark a:hover,
+.zebu-footer-dark a:hover {
+  color: #fff;
+}
+
+/* ---------- 4. Typography utilities ---------- */
+.zebu-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--zebu-primary);
+  margin-bottom: 18px;
+}
+.zebu-eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  display: inline-block;
+}
+
+.zebu-section--dark .zebu-eyebrow {
+  color: #6EA0FF;
+}
+
+.zebu-heading {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  font-size: clamp(1.4rem, 2vw, 2.4rem);
+  color: inherit;
+  max-width: 18ch;
+}
+
+.zebu-heading--wide { max-width: none; }
+
+.zebu-subheading {
+  font-size: clamp(0.92rem, 0.95vw, 1.1rem);
+  color: var(--zebu-text-muted);
+  max-width: 56ch;
+  line-height: 1.65;
+}
+
+.zebu-display-num {
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  font-feature-settings: 'tnum';
+}
+
+.text-muted { color: var(--zebu-text-muted) !important; }
+
+/* ---------- 5. Cards & surfaces (no heavy shadows) ---------- */
+.zebu-card {
+  background: var(--zebu-surface);
+  border: 1px solid var(--zebu-border);
+  border-radius: var(--zebu-radius);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.zebu-card:hover {
+  border-color: rgba(11, 95, 255, 0.4);
+}
+
+.zebu-card--cream {
+  background: var(--zebu-surface);
+  border-color: var(--zebu-cream-strong);
+}
+
+.zebu-card--dark {
+  background: var(--zebu-dark-2);
+  border: 1px solid var(--zebu-dark-border);
+  color: var(--zebu-text-on-dark);
+}
+
+.zebu-card--dark:hover {
+  border-color: rgba(110, 160, 255, 0.6);
+}
+
+/* Used ONLY for the floating "next workshop" card in the hero */
+.zebu-card--float {
+  box-shadow: var(--zebu-shadow);
+}
+
+/* ---------- 6. Pill button overrides for Vuetify ---------- */
+.v-btn.zebu-pill {
+  border-radius: 999px !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  font-weight: 600;
+}
+
+/* ---------- 7. Marquee ---------- */
+.marquee {
+  display: flex;
+  overflow: hidden;
+  gap: 32px;
+}
+.marquee__track {
+  display: flex;
+  gap: 32px;
+  animation: zebu-marquee 30s linear infinite;
+  width: max-content;
+  align-items: center;
+}
+@keyframes zebu-marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ---------- 8. Small UI helpers ---------- */
+.zebu-divider-x {
+  height: 1px;
+  background: var(--zebu-border);
+  border: 0;
+  width: 100%;
+}
+
+.zebu-section--dark .zebu-divider-x {
+  background: var(--zebu-dark-border);
+}
+
+.zebu-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+  display: inline-block;
+}
+
+/* Filter chip row (used above workshops grid) */
+.zebu-filter {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px;
+  border: 1px solid var(--zebu-border);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  background: var(--zebu-surface);
+  color: var(--zebu-text);
+  transition: all 0.15s ease;
+}
+.zebu-filter:hover { border-color: var(--zebu-primary); color: var(--zebu-primary); }
+.zebu-filter--active {
+  background: var(--zebu-dark);
+  color: #fff;
+  border-color: var(--zebu-dark);
+}
+
+/* ---------- 9. Accessibility ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--zebu-primary);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- 10. Reveal on scroll ---------- */
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.55s cubic-bezier(0.2, 0.7, 0.2, 1),
+              transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+/* Optional stagger via inline --reveal-delay */
+.reveal { transition-delay: var(--reveal-delay, 0ms); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---------- 11. Shared keyframes ---------- */
+@keyframes zebu-fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes zebu-pulse-dot {
+  0%, 100% { transform: scale(1);   opacity: 1;   }
+  50%      { transform: scale(1.4); opacity: 0.55; }
+}
+
+@keyframes zebu-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes zebu-blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.55; }
+}

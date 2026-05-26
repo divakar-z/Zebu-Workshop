@@ -1,0 +1,52 @@
+[
+  {
+    "id": "gurumurthy-m",
+    "name": "Gurumurthy M.",
+    "initials": "GM",
+    "role": "Market Educator",
+    "experienceYears": 35,
+    "bio": "Three-decade veteran of Indian markets. Has trained thousands of traders on derivatives, market microstructure and risk discipline.",
+    "tags": ["MARKET EDUCATOR", "35+ YRS"],
+    "accent": "#0B5FFF"
+  },
+  {
+    "id": "ramesh-m",
+    "name": "Ramesh M.",
+    "initials": "RM",
+    "role": "Options Strategist",
+    "experienceYears": 14,
+    "bio": "Runs a delta-neutral options book. Specialises in expiry-day strategies and adjustments. Former prop trader.",
+    "tags": ["NSE-012", "OPN-12"],
+    "accent": "#F39C5C"
+  },
+  {
+    "id": "priya-s",
+    "name": "Priya S.",
+    "initials": "PS",
+    "role": "Algo Quant",
+    "experienceYears": 9,
+    "bio": "Builds and deploys systematic strategies for HNIs. Pine Script, Python, broker-API automation.",
+    "tags": ["NSE-13", "CITN"],
+    "accent": "#16A34A"
+  },
+  {
+    "id": "arjun-k",
+    "name": "Arjun K.",
+    "initials": "AK",
+    "role": "Financial Analyst",
+    "experienceYears": 12,
+    "bio": "Price-action purist. Swing and positional setups on Nifty 500. Trains the Zebu research desk.",
+    "tags": ["CMT", "CITN-04"],
+    "accent": "#7C5CD9"
+  },
+  {
+    "id": "divya-v",
+    "name": "Divya V.",
+    "initials": "DV",
+    "role": "Risk & Portfolio",
+    "experienceYears": 11,
+    "bio": "Ex-buy-side risk manager. Teaches position sizing, drawdown management, and the maths of survival.",
+    "tags": ["FRM", "NCFM-024"],
+    "accent": "#16A34A"
+  }
+]

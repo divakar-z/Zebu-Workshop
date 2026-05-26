@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Karthik V.",
+    "city": "Coimbatore",
+    "since": "2024",
+    "quote": "The trade logs and live Q&A made the difference. I finally understood position sizing the way it's actually used.",
+    "rating": 5
+  },
+  {
+    "name": "Meera P.",
+    "city": "Bengaluru",
+    "since": "2023",
+    "quote": "No hype, no tips. Just clear, structured teaching from people who actually trade. Worth every rupee.",
+    "rating": 5
+  },
+  {
+    "name": "Rajesh T.",
+    "city": "Chennai",
+    "since": "2025",
+    "quote": "Loved the Zebu Algo demo. Took an idea from the workshop and deployed it the same week.",
+    "rating": 5
+  }
+]
