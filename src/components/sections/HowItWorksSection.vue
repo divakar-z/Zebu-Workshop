@@ -1,152 +1,204 @@
 <script setup>
+import works1 from '@/assets/svg/works1.png'
+import works2 from '@/assets/svg/works2.png'
+import works3 from '@/assets/svg/works3.png'
+import works4 from '@/assets/svg/works4.png'
+
 const steps = [
   {
-    icon: 'mdi-video-outline',
     title: 'Experience a free webinar',
     body: 'Sit in on a live session to see how our mentors teach and the kind of trades we work through.',
+    image: works1,
   },
   {
-    icon: 'mdi-calendar-check-outline',
-    title: 'Enrol in a workshop',
+    title: 'Enroll in a workshop',
     body: 'Pick a workshop that matches your level and goals — options, technical, algo or risk.',
+    image: works2,
   },
   {
-    icon: 'mdi-school-outline',
     title: 'Learn with a working trader',
-    body: 'Live theory, real trade logs, Q&A, and downloadable templates you can use the same week.',
+    body: 'Practical examples, market analysis, Q&A, and downloadable templates you can use the same week.',
+    image: works3,
   },
   {
-    icon: 'mdi-rocket-launch-outline',
-    title: 'Implement in real markets',
+    title: 'Apply your learning',
     body: 'Apply what you learned with our Mynt + Zebu Algo stack. Your mentor stays available for follow-up.',
+    image: works4,
   },
 ]
 </script>
 
 <template>
-  <section id="how" class="zebu-section how">
+  <section id="how" class="zebu-section how py-12 py-md-16" aria-labelledby="how-heading">
     <v-container>
-      <v-row class="section-head" align="end">
-        <v-col cols="12" md="7" class="reveal">
-          <span class="zebu-eyebrow">How it works</span>
-          <h2 class="zebu-heading">From your first webinar to your first live trade.</h2>
-        </v-col>
-        <v-col cols="12" md="5" class="reveal" style="--reveal-delay: 80ms;">
-          <p class="zebu-subheading">
-            A clear, four-step path designed for traders who want structure — not a 40-hour course they'll never finish.
-          </p>
-        </v-col>
-      </v-row>
+      <div class="how-panel">
+        <div class="section-head">
+          <div class="reveal">
+            <span class="zebu-eyebrow">How it works</span>
+            <h2 id="how-heading" class="zebu-heading">From your first webinar to your first live trade.</h2>
+          </div>
+          <div class="reveal" style="--reveal-delay: 80ms;">
+            <p class="zebu-subheading">
+              A clear, four-step path designed for traders who want structure, not a 40-hour course they'll never finish.
+            </p>
+          </div>
+        </div>
 
-      <div class="step-grid">
-        <article v-for="(s, i) in steps" :key="i" class="step-card reveal" :style="`--reveal-delay: ${i * 80}ms;`">
-          <div class="step-card__head">
-            <span class="step-tag">Step {{ i + 1 }}</span>
-            <span class="step-num">0{{ i + 1 }}</span>
-          </div>
-          <div class="step-icon">
-            <v-icon size="26">{{ s.icon }}</v-icon>
-          </div>
-          <h3 class="step-title">{{ s.title }}</h3>
-          <p class="step-body">{{ s.body }}</p>
-        </article>
+        <div class="step-list" role="list">
+          <article
+            v-for="(s, i) in steps"
+            :key="i"
+            class="step-card reveal"
+            :style="`--reveal-delay: ${i * 80}ms;`"
+            role="listitem"
+          >
+            <div class="step-head">
+              <div class="step-img-wrap">
+                <img class="step-img" :src="s.image" :alt="s.title" />
+              </div>
+              <div class="step-meta">
+                <h3 class="step-title">{{ s.title }}</h3>
+                <span class="step-num">{{ String(i + 1).padStart(2, '0') }}</span>
+              </div>
+            </div>
+            <div class="step-body">
+              <p class="step-text">{{ s.body }}</p>
+            </div>
+          </article>
+        </div>
       </div>
     </v-container>
   </section>
 </template>
 
 <style scoped>
-.how {
-  background: var(--zebu-surface);
-  border-top: 1px solid var(--zebu-border);
+.how { background: var(--zebu-surface);
+margin-top: -60px; }
+@media (max-width: 600px) {
+  .how { margin-top: -20px; }
+}
+
+.how-panel {
+  background: #E8ECF0;
+  border-radius: 24px;
+  padding: 56px 48px;
+}
+@media (max-width: 960px) {
+  .how { padding-left: 0 !important; padding-right: 0 !important; }
+  .how :deep(.v-container) { padding-left: 0; padding-right: 0; max-width: 100%; }
+  .how-panel { padding: 28px 18px; border-radius: 0; }
+}
+@media (max-width: 600px) {
+  .how-panel { padding: 24px 16px; }
 }
 
 .section-head { margin-bottom: 32px; }
 
-.step-grid {
+.step-list {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
 }
 @media (max-width: 960px) {
-  .step-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 600px) {
-  .step-grid { grid-template-columns: 1fr; }
+  .step-list { grid-template-columns: repeat(2, 1fr); }
 }
 
 .step-card {
-  background: var(--zebu-surface);
-  border: 1px solid var(--zebu-border);
-  border-radius: var(--zebu-radius-lg);
-  padding: 26px;
+  background: #fff;
+  border: none;
+  border-radius: 20px;
+  padding: 24px 26px;
   display: flex;
   flex-direction: column;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  gap: 14px;
+  transition: background-color 0.2s ease;
 }
 .step-card:hover {
-  border-color: rgba(11, 95, 255, 0.35);
-  transform: translateY(-2px);
+  background-color: #FAFBFD;
 }
 
-.step-card__head {
+.step-head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #EBEEF0;
+}
+
+.step-img-wrap {
+  width: 100%;
+  height: 280px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 24px;
+  justify-content: center;
+  background: #F4F6FA;
+  border-radius: 14px;
+  overflow: hidden;
 }
 
-.step-tag {
-  display: inline-flex;
-  align-items: center;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--zebu-dark);
-  color: #fff;
-  font-size: 0.68rem;
+.step-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.step-label {
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
+  color: var(--zebu-text-muted);
+}
+
+.step-img {
+  max-width: 95%;
+  max-height: 95%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: hue-rotate(-28deg) saturate(1.15);
 }
 
 .step-num {
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  color: var(--zebu-text-muted);
+  font-family: var(--zebu-font-secondary);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--zebu-primary);
   font-feature-settings: 'tnum';
 }
 
-.step-icon {
-  width: 52px;
-  height: 52px;
-  border-radius: 12px;
-  background: var(--zebu-primary-soft);
-  color: var(--zebu-primary);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 18px;
-  transition: transform 0.25s ease, background 0.25s ease;
-}
-.step-card:hover .step-icon {
-  transform: scale(1.08) rotate(-3deg);
-  background: var(--zebu-primary);
-  color: #fff;
-}
-
 .step-title {
-  font-size: 1.05rem;
-  font-weight: 600;
+  font-family: var(--zebu-font-secondary);
+  font-size: 1.6rem;
+  font-weight: 700;
   line-height: 1.32;
   letter-spacing: -0.015em;
   color: var(--zebu-text);
+  margin: 0;
 }
 
-.step-body {
-  margin-top: 8px;
-  font-size: 0.9rem;
-  line-height: 1.6;
-  color: var(--zebu-text-muted);
+.step-text {
+  padding-bottom: 20px;
+  margin: 8px 0 0;
+  font-size: 0.99rem;
+  line-height: 1.55;
+  color: #444;
+}
+
+@media (max-width: 960px) {
+  .step-img-wrap { height: 130px; }
+}
+
+@media (max-width: 600px) {
+  .step-list { gap: 10px; }
+  .step-card { padding: 14px 12px; min-height: 0; gap: 8px; }
+  .step-head { padding-bottom: 10px; gap: 10px; }
+  .step-img-wrap { height: 100px; border-radius: 10px; }
+  .step-title { font-size: 0.86rem; line-height: 1.25; }
+  .step-num { font-size: 1.2rem; }
+  .step-text { font-size: 0.78rem; padding-bottom: 4px; }
 }
 </style>

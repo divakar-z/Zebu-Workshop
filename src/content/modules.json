@@ -1,0 +1,38 @@
+[
+  {
+    "id": "m-options-vol",
+    "title": "Options strategies for volatile markets",
+    "mentor": "Anil Kumar",
+    "duration": "1h 32m",
+    "category": "Options",
+    "youtubeId": "ScMzIvxBSi4",
+    "publishedAt": "2026-04-18"
+  },
+  {
+    "id": "m-banknifty-vol",
+    "title": "Reading Bank Nifty volatility before a trade",
+    "mentor": "Priya Menon",
+    "duration": "48m",
+    "category": "Technical analysis",
+    "youtubeId": "aqz-KE-bpKQ",
+    "publishedAt": "2026-04-02"
+  },
+  {
+    "id": "m-algo-intro",
+    "title": "Algo trading: from idea to live order",
+    "mentor": "Rahul Shah",
+    "duration": "1h 12m",
+    "category": "Algo & systems",
+    "youtubeId": "dQw4w9WgXcQ",
+    "publishedAt": "2026-03-21"
+  },
+  {
+    "id": "m-risk-rules",
+    "title": "Risk management rules that actually survive a drawdown",
+    "mentor": "Anil Kumar",
+    "duration": "54m",
+    "category": "Risk",
+    "youtubeId": "M7lc1UVf-VE",
+    "publishedAt": "2026-03-05"
+  }
+]

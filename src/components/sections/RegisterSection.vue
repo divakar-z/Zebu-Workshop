@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref } from 'vue'
 import { useContentStore } from '@/stores/content'
+import { registrationsApi } from '@/services/registrations'
 
 const content = useContentStore()
 const reg = computed(() => content.site?.register)
@@ -10,19 +11,51 @@ const workshopOptions = computed(() =>
 
 const form = ref({
   firstName: '',
-  lastName: '',
   email: '',
   mobile: '',
-  city: '',
   workshop: null,
   experience: null,
 })
 
+const formRef = ref(null)
 const submitted = ref(false)
 
-function onSubmit() {
-  console.log('register submit', form.value)
+const required = (label) => (v) =>
+  (v !== null && v !== undefined && String(v).trim().length > 0) || `${label} is required`
+
+const rules = {
+  firstName: [required('Name')],
+  email: [
+    required('Email'),
+    (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v || '') || 'Enter a valid email',
+  ],
+  mobile: [
+    required('Mobile'),
+    (v) => /^[6-9]\d{9}$/.test(String(v || '').replace(/\s+/g, '')) || 'Enter a valid 10-digit mobile',
+  ],
+  workshop: [required('Workshop')],
+  experience: [required('Trading experience')],
+}
+
+async function onSubmit() {
+  const { valid } = await formRef.value.validate()
+  if (!valid) return
+  const workshopTitle = workshopOptions.value.find(w => w.value === form.value.workshop)?.title || ''
+  registrationsApi.add({
+    name: form.value.firstName,
+    email: form.value.email,
+    mobile: form.value.mobile,
+    workshopId: form.value.workshop,
+    workshopTitle,
+    experience: form.value.experience,
+    source: 'landing',
+  })
   submitted.value = true
+  setTimeout(() => {
+    submitted.value = false
+    form.value = { firstName: '', email: '', mobile: '', workshop: null, experience: null }
+    formRef.value?.resetValidation()
+  }, 4000)
 }
 </script>
 
@@ -47,6 +80,19 @@ function onSubmit() {
             </li>
           </ul>
 
+          <div class="social-proof" aria-label="4,200 plus traders have attended a Zebu workshop">
+            <div class="sp-avatars" aria-hidden="true">
+              <span class="sp-avatar" style="background:#01409F;">RM</span>
+              <span class="sp-avatar" style="background:#6F4DFF;">PS</span>
+              <span class="sp-avatar" style="background:#0B1F4D;">AK</span>
+              <span class="sp-avatar sp-avatar--accent">DV</span>
+            </div>
+            <div class="sp-copy">
+              <strong>4,200+ traders</strong>
+              <span>have attended a Zebu workshop</span>
+            </div>
+          </div>
+
           <div class="register-assurance">
             <v-icon size="16">mdi-shield-check-outline</v-icon>
             <span>SEBI-registered. Your data stays with Zebu.</span>
@@ -55,32 +101,19 @@ function onSubmit() {
 
         <!-- RIGHT: form -->
         <div class="register-right">
-          <v-form v-if="!submitted" class="register-form" @submit.prevent="onSubmit">
-            <div class="form-row form-row--split">
-              <div class="form-field">
-                <label class="form-label" for="reg-first">First name</label>
-                <v-text-field
-                  id="reg-first"
-                  v-model="form.firstName"
-                  placeholder="Senthil"
-                  variant="outlined"
-                  density="comfortable"
-                  hide-details
-                  class="zebu-input"
-                />
-              </div>
-              <div class="form-field">
-                <label class="form-label" for="reg-last">Last name</label>
-                <v-text-field
-                  id="reg-last"
-                  v-model="form.lastName"
-                  placeholder="Kumar"
-                  variant="outlined"
-                  density="comfortable"
-                  hide-details
-                  class="zebu-input"
-                />
-              </div>
+          <v-form v-if="!submitted" ref="formRef" class="register-form" validate-on="submit" @submit.prevent="onSubmit">
+            <div class="form-field">
+              <label class="form-label" for="reg-first">Name</label>
+              <v-text-field
+                id="reg-first"
+                v-model="form.firstName"
+                :rules="rules.firstName"
+                placeholder="Senthil Kumar"
+                variant="outlined"
+                density="comfortable"
+                hide-details="auto"
+                class="zebu-input"
+              />
             </div>
 
             <div class="form-field">
@@ -88,41 +121,30 @@ function onSubmit() {
               <v-text-field
                 id="reg-email"
                 v-model="form.email"
+                :rules="rules.email"
                 placeholder="senthil@example.com"
                 type="email"
                 variant="outlined"
                 density="comfortable"
-                hide-details
+                hide-details="auto"
                 class="zebu-input"
               />
             </div>
 
-            <div class="form-row form-row--split">
-              <div class="form-field">
-                <label class="form-label" for="reg-mobile">Mobile</label>
-                <v-text-field
-                  id="reg-mobile"
-                  v-model="form.mobile"
-                  prefix="+91"
-                  placeholder="98765 43210"
-                  variant="outlined"
-                  density="comfortable"
-                  hide-details
-                  class="zebu-input"
-                />
-              </div>
-              <div class="form-field">
-                <label class="form-label" for="reg-city">City</label>
-                <v-text-field
-                  id="reg-city"
-                  v-model="form.city"
-                  placeholder="Chennai"
-                  variant="outlined"
-                  density="comfortable"
-                  hide-details
-                  class="zebu-input"
-                />
-              </div>
+            <div class="form-field">
+              <label class="form-label" for="reg-mobile">Mobile</label>
+              <v-text-field
+                id="reg-mobile"
+                v-model="form.mobile"
+                :rules="rules.mobile"
+                prefix="+91"
+                placeholder="98765 43210"
+                variant="outlined"
+                density="comfortable"
+                hide-details="auto"
+                persistent-placeholder
+                class="zebu-input zebu-input--with-prefix"
+              />
             </div>
 
             <div class="form-field">
@@ -130,13 +152,14 @@ function onSubmit() {
               <v-select
                 id="reg-workshop"
                 v-model="form.workshop"
+                :rules="rules.workshop"
                 :items="workshopOptions"
                 item-title="title"
                 item-value="value"
                 placeholder="Pick a workshop"
                 variant="outlined"
                 density="comfortable"
-                hide-details
+                hide-details="auto"
                 class="zebu-input"
                 menu-icon="mdi-chevron-down"
               />
@@ -147,11 +170,12 @@ function onSubmit() {
               <v-select
                 id="reg-exp"
                 v-model="form.experience"
+                :rules="rules.experience"
                 :items="reg.experienceOptions"
                 placeholder="Less than 1 year"
                 variant="outlined"
                 density="comfortable"
-                hide-details
+                hide-details="auto"
                 class="zebu-input"
                 menu-icon="mdi-chevron-down"
               />
@@ -181,6 +205,7 @@ function onSubmit() {
             <p class="success-body">
               We'll email you workshop details and reservation confirmation shortly.
             </p>
+            <div class="reset-progress" aria-hidden="true"><span></span></div>
           </div>
         </div>
       </div>
@@ -242,9 +267,61 @@ function onSubmit() {
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  background: rgba(11, 95, 255, 0.10);
+  background: rgba(1, 64, 159, 0.10);
   color: var(--zebu-primary);
   margin-top: 1px;
+}
+
+.social-proof {
+  margin-top: 32px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px 12px 12px;
+  background: var(--zebu-surface);
+  border: 1px solid var(--zebu-cream-strong);
+  border-radius: 999px;
+  box-shadow: var(--zebu-shadow-sm);
+  align-self: flex-start;
+  max-width: 100%;
+}
+.sp-avatars {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.sp-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 2px solid var(--zebu-surface);
+  margin-left: -8px;
+}
+.sp-avatar:first-child { margin-left: 0; }
+.sp-avatar--accent {
+  background: var(--zebu-success, #19A05B);
+}
+.sp-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+  min-width: 0;
+}
+.sp-copy strong {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--zebu-text);
+  letter-spacing: -0.005em;
+}
+.sp-copy span {
+  font-size: 0.78rem;
+  color: var(--zebu-text-muted);
 }
 
 .register-assurance {
@@ -285,63 +362,90 @@ function onSubmit() {
 }
 
 .form-label {
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  color: var(--zebu-text);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--zebu-text-subtle);
 }
 
-/* Input polish — soft tinted fill, hairline border, matches the cream pane.
-   Vuetify's outlined-variant outline elements are hidden; we draw a clean
-   border via inset box-shadow for predictable rendering. */
+/* Inputs — clean white surface, hairline border, crisp brand focus ring.
+   We draw the border via inset box-shadow for pixel-perfect control and
+   suppress Vuetify's default outline elements. */
 .zebu-input :deep(.v-field) {
-  border-radius: 8px;
-  background: #F2F6FF;
-  font-size: 0.95rem;
-  box-shadow: inset 0 0 0 1px #DCE6FF;
-  transition: background 0.15s ease, box-shadow 0.15s ease;
+  border-radius: 999px;
+  background: #FFFFFF;
+  font-size: 0.96rem;
+  box-shadow: inset 0 0 0 1px var(--zebu-border);
+  transition: box-shadow 0.18s ease;
 }
 .zebu-input :deep(.v-field__outline) { display: none; }
 .zebu-input :deep(.v-field__input) {
   color: var(--zebu-text);
-  font-size: 0.95rem;
-  min-height: 46px;
-  padding-top: 10px;
-  padding-bottom: 10px;
-  padding-inline-start: 14px;
+  font-size: 0.96rem;
+  font-weight: 500;
+  min-height: 50px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  padding-inline-start: 20px;
+  letter-spacing: -0.005em;
 }
 .zebu-input :deep(.v-field__input::placeholder),
 .zebu-input :deep(input::placeholder) {
-  color: rgba(14, 27, 51, 0.40);
+  color: var(--zebu-text-disabled);
   opacity: 1;
   font-weight: 400;
 }
 .zebu-input :deep(.v-field:hover) {
-  background: #E8EFFF;
-  box-shadow: inset 0 0 0 1px #C5D4FF;
+  box-shadow: inset 0 0 0 1px var(--zebu-text-subtle);
 }
 .zebu-input :deep(.v-field--focused),
 .zebu-input :deep(.v-field--focused:hover) {
   background: #FFFFFF;
-  box-shadow:
-    inset 0 0 0 1.5px var(--zebu-primary),
-    0 0 0 4px rgba(11, 95, 255, 0.12);
+  box-shadow: inset 0 0 0 1.5px var(--zebu-primary);
+}
+
+/* Mobile input — number starts right after the +91 prefix */
+.zebu-input--with-prefix :deep(.v-field__input) {
+  padding-inline-start: 10px;
+}
+.zebu-input--with-prefix :deep(input) { text-align: left; }
+.zebu-input--with-prefix :deep(.v-field__prefix) {
+  color: var(--zebu-primary);
+  font-weight: 700;
+  padding-inline: 20px 6px;
+  border-right: 0;
+  margin-right: 0;
 }
 .zebu-input :deep(.v-field__prefix) {
-  color: var(--zebu-text-muted);
-  font-weight: 500;
-  padding-inline: 14px 6px;
+  color: var(--zebu-primary);
+  font-weight: 700;
+  padding-inline: 20px 6px;
+  margin-right: 4px;
 }
 .zebu-input :deep(.v-field__append-inner) {
-  padding-inline-end: 10px;
+  padding-inline-end: 12px;
+  align-self: center;
 }
 .zebu-input :deep(.v-field__append-inner .v-icon) {
-  color: var(--zebu-text-muted);
+  color: var(--zebu-primary);
+  opacity: 0.7;
+  transition: opacity 0.15s ease, transform 0.18s ease;
+}
+.zebu-input :deep(.v-field--focused .v-field__append-inner .v-icon) {
+  opacity: 1;
+  transform: rotate(180deg);
 }
 
 .submit-btn {
-  margin-top: 14px;
-  height: 52px;
+  margin-top: 18px;
+  height: 54px;
+  font-size: 1rem;
+  letter-spacing: 0.005em;
+  box-shadow: var(--zebu-shadow-btn);
+}
+.submit-btn:hover {
+  box-shadow: 0 8px 20px rgba(1, 64, 159, 0.22), var(--zebu-shadow-btn);
 }
 
 .form-disclaimer {
@@ -356,13 +460,66 @@ function onSubmit() {
 .success-state {
   text-align: center;
   padding: 48px 8px;
+  animation: success-pop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.success-state .success-icon {
+  animation: success-check-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.05s both;
+}
+.success-state .success-icon svg path {
+  stroke-dasharray: 28;
+  stroke-dashoffset: 28;
+  animation: success-check-draw 0.55s cubic-bezier(0.65, 0, 0.35, 1) 0.25s forwards;
+}
+
+.reset-progress {
+  margin: 22px auto 0;
+  width: 140px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(11, 31, 77, 0.10);
+  overflow: hidden;
+}
+.reset-progress span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--zebu-primary);
+  transform-origin: left center;
+  animation: reset-shrink 4s linear forwards;
+}
+
+@keyframes success-pop {
+  0%   { opacity: 0; transform: translateY(8px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0)   scale(1); }
+}
+@keyframes success-check-pop {
+  0%   { transform: scale(0.4); }
+  60%  { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+@keyframes success-check-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes reset-shrink {
+  from { transform: scaleX(1); }
+  to   { transform: scaleX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .success-state,
+  .success-state .success-icon,
+  .success-state .success-icon svg path,
+  .reset-progress span {
+    animation: none !important;
+  }
+  .success-state .success-icon svg path { stroke-dashoffset: 0; }
 }
 .success-icon {
   width: 48px;
   height: 48px;
   border-radius: 999px;
-  background: rgba(22, 163, 74, 0.12);
-  color: #16A34A;
+  background: rgba(67, 168, 51, 0.14);
+  color: var(--zebu-success);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -370,7 +527,7 @@ function onSubmit() {
 }
 .success-title {
   font-size: 1.4rem;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: -0.015em;
   color: var(--zebu-text);
 }

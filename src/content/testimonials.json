@@ -3,21 +3,24 @@
     "name": "Karthik V.",
     "city": "Coimbatore",
     "since": "2024",
-    "quote": "The trade logs and live Q&A made the difference. I finally understood position sizing the way it's actually used.",
+    "image": "https://i.pravatar.cc/320?img=12",
+    "quote": "The trade logs and live Q&A made the difference. I had been trading for two years on tips and gut feeling, and the workshop forced me to look at every entry with a checklist. I finally understood position sizing the way it's actually used — not the textbook version, the real one that protects your capital on a bad day.",
     "rating": 5
   },
   {
     "name": "Meera P.",
     "city": "Bengaluru",
     "since": "2023",
-    "quote": "No hype, no tips. Just clear, structured teaching from people who actually trade. Worth every rupee.",
+    "image": "https://i.pravatar.cc/320?img=47",
+    "quote": "No hype, no tips, no promises of overnight returns. Just clear, structured teaching from people who actually sit at the screen and trade their own capital. The risk management module alone was worth the entire fee, and the follow-up materials helped me stick to the process long after the session ended.",
     "rating": 5
   },
   {
     "name": "Rajesh T.",
     "city": "Chennai",
     "since": "2025",
-    "quote": "Loved the Zebu Algo demo. Took an idea from the workshop and deployed it the same week.",
+    "image": "https://i.pravatar.cc/320?img=33",
+    "quote": "Loved the Zebu Algo demo. The team walked us through the logic, the backtest, and the live deployment without hiding anything behind a paywall. Took one of the simpler ideas from the workshop, refined it over the week, and had a working strategy running on my account the next Monday morning.",
     "rating": 5
   }
 ]

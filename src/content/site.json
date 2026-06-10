@@ -6,16 +6,15 @@
   },
   "hero": {
     "badge": "2026 workshop season · now booking",
-    "title": "Learn the markets from people who actually trade them.",
-    "subtitle": "Online & in-person trading workshops by Zebu. Learn Options, Technical Analysis, Algo Trading, F&O Risk Management, Price Action & more from real market traders, not influencers.",
-    "primaryCta": { "label": "Browse upcoming", "href": "#upcoming" },
-    "secondaryCta": { "label": "Get notified", "href": "#register" }
+    "title": "Learn the markets from people who <s class=\"hero-title__strike\">read books</s> actually trade them",
+    "tagline": "Online & In-Person Trading Workshops by <span class=\"hl-brand\">Zebu</span>.",
+    "subtitle": "Learn Options, Technical Analysis, Algo Trading, F&O Risk Management, Price Action & more from real market traders, not influencers.",
+    "primaryCta": { "label": "Upcoming Workshops", "href": "#upcoming" }
   },
   "trustStats": [
     { "value": "10,000+", "label": "Traders trained" },
     { "value": "150+", "label": "Workshops delivered" },
-    { "value": "12+", "label": "Years in markets" },
-    { "value": "4.8/5", "label": "Average rating" }
+    { "value": "12+", "label": "Years in markets" }
   ],
   "filterCategories": [
     "All workshops",

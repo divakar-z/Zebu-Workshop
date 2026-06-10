@@ -1,3 +1,5 @@
+@import './admin.css';
+
 /* =========================================================
    Zebu Workshops — Global Stylesheet
    Editorial / minimal style:
@@ -9,39 +11,156 @@
 
 /* ---------- 1. Design tokens ---------- */
 :root {
-  /* Brand palette */
-  --zebu-primary: #0B5FFF;
-  --zebu-primary-dark: #0846C2;
-  --zebu-primary-soft: #E7EEFF;
+  /* Brand palette — Zebu blues */
+  --zebu-primary-dark:    #003F9E;
+  --zebu-primary:         #0037B7;
+  --zebu-primary-accent:  #0037B7;
+  --zebu-primary-mid-1:   #0047B1;
+  --zebu-primary-mid-2:   #004FC4;
+  --zebu-primary-mid-3:   #0057D8;
+  --zebu-primary-light:   #005FEC;
+  --zebu-primary-soft:    #CFD9F2;   /* primhover — soft tint for chips / hover backgrounds */
+
+  /* Signature gradients */
+  --zebu-gradient-signature: linear-gradient(to left bottom, #003F9E, #0047B1, #004FC4, #0057D8, #005FEC);
+  --zebu-gradient-diagonal:  linear-gradient(135deg, #003F9E 0%, #005FEC 100%);
+  --zebu-surface-gradient:   linear-gradient(180deg, #F1F3F8 0, #FFFFFF 70%);
 
   /* Surfaces */
-  --zebu-surface: #FFFFFF;
-  --zebu-cream: #F2F6FF;          /* soft blue tint for FAQ / Why / Upcoming / Footer */
-  --zebu-cream-strong: #DCE6FF;   /* slightly stronger blue tint for borders inside tinted sections */
-  --zebu-dark: #0B1F4D;           /* deep navy for active pills / accents */
-  --zebu-dark-2: #13265C;         /* dark card surface */
-  --zebu-dark-border: #1F3B7A;    /* hairline on dark */
+  --zebu-surface:       #FFFFFF;            /* mainbg / cardbg */
+  --zebu-surface-soft:  #F1F3F8;            /* secbg */
+  --zebu-surface-card:  #FAFBFF;            /* data-table header bg */
+  --zebu-surface-subtle:#F1F3F8;
+  --zebu-cream:         #F1F3F8;            /* alias retained */
+  --zebu-cream-strong:  #E1E1E1;            /* appbar border tint */
+  --zebu-dark:          #000000;            /* dark theme bg */
+  --zebu-dark-2:        #121212;            /* dark cardbg */
+  --zebu-dark-border:   #454344;            /* outline (dark) / subline */
 
   /* Text */
-  --zebu-text: #0E1B33;
-  --zebu-text-muted: rgba(14, 27, 51, 0.62);
-  --zebu-text-on-dark: #FFFFFF;
-  --zebu-text-on-dark-muted: rgba(255, 255, 255, 0.66);
+  --zebu-text:           #000000DE;         /* maintext — 87% opacity for softer contrast */
+  --zebu-text-body:      #2A2A2A;
+  --zebu-text-muted:     #666666;           /* subtext */
+  --zebu-text-subtle:    #666666;
+  --zebu-text-disabled:  #999999;
+  --zebu-text-on-dark:   #FFFFFF;
+  --zebu-text-on-dark-muted: rgba(255, 255, 255, 0.72);
 
-  /* Borders */
-  --zebu-border: #E5E7EE;
+  /* Borders & dividers */
+  --zebu-border:         #E1E1E1;           /* appbar border */
+  --zebu-border-soft:    #EBEEF0;
+  --zebu-border-cool:    #EBEEF0;           /* outline */
+  --zebu-divider:        #EBEEF0;
 
-  /* Radii — kept modest */
-  --zebu-radius-sm: 6px;
-  --zebu-radius: 10px;
-  --zebu-radius-lg: 14px;
+  /* Semantic / status */
+  --zebu-success:        #43A833;           /* maingreen */
+  --zebu-success-alt:    #43A833;
+  --zebu-success-bg:     #ECF8F1;           /* secgreen */
+  --zebu-danger:         #F23645;           /* mainred */
+  --zebu-danger-alt:     #F23645;
+  --zebu-danger-bg:      #FFCDCD;           /* secred */
+  --zebu-warning:        #F57600;
+  --zebu-warning-alt:    #F57600;
+  --zebu-accent-yellow:  #FFF07E;
+  --zebu-accent-green-border: #43A833;
 
-  /* Single shadow utility (used sparingly) */
-  --zebu-shadow: 0 6px 24px rgba(11, 16, 32, 0.06);
+  /* Button surface */
+  --zebu-btn-bg:         #2A2A2A;           /* btnclr */
+  --zebu-btn-text:       #FFFFFF;           /* btntext */
 
-  /* Typography */
-  --zebu-font: 'Inter', system-ui, -apple-system, BlinkMacSystemFont,
-               'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  /* Radii — medium-rounded scale */
+  --zebu-radius-sm: 8px;
+  --zebu-radius: 12px;
+  --zebu-radius-lg: 16px;
+  --zebu-radius-pill: 9999px;
+
+  /* Signature elevation */
+  --zebu-shadow: 0 38px 24px 0 rgba(62,63,65,.04),
+                 0 20px 13px 0 rgba(62,63,65,.04),
+                 0 8px 6px 0 rgba(62,63,65,.03),
+                 0 10px 12px -12px rgba(62,63,65,.1);
+  --zebu-shadow-sm: 0 1px 15px 0 rgba(44,44,45,.03),
+                    0 5px 22px 0 rgba(154,154,156,.02);
+  --zebu-shadow-btn: 0 46px 19px -44px rgba(60,60,60,.08),
+                     0 1px 2px 1px rgba(116,116,116,.2);
+  --zebu-shadow-warm: 0 16px 24px 16px rgba(83,30,0,.08);
+
+  /* Typography — tenon (primary), bookmania (serif accent). */
+  --zebu-font: 'tenon';
+  --zebu-font-secondary: 'bookmania';
+
+  /* Font-size scale — 5 steps, md (1rem) is the default */
+  --fs-xs: 0.85rem;
+  --fs-sm: 1rem;
+  --fs-md: 1.25rem;
+  --fs-lg: 1.5rem;
+  --fs-xl: 2rem;
+}
+
+/* Self-hosted brand fonts (src/fonts) */
+@font-face {
+  font-family: 'tenon';
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+  src: url('../fonts/tenon-v1.woff2') format('woff2'),
+       url('../fonts/tenon-v1.woff') format('woff');
+}
+@font-face {
+  font-family: 'tenon';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url('../fonts/tenon-v2.woff2') format('woff2'),
+       url('../fonts/tenon-v2.woff') format('woff');
+}
+@font-face {
+  font-family: 'tenon';
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url('../fonts/tenon-v3.woff2') format('woff2'),
+       url('../fonts/tenon-v3.woff') format('woff');
+}
+@font-face {
+  font-family: 'tenon';
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url('../fonts/tenon-v4.woff2') format('woff2'),
+       url('../fonts/tenon-v4.woff') format('woff');
+}
+@font-face {
+  font-family: 'tenon';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('../fonts/tenon-v5.woff2') format('woff2'),
+       url('../fonts/tenon-v5.woff') format('woff');
+}
+@font-face {
+  font-family: 'tenon';
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+  src: url('../fonts/tenon-v6.woff2') format('woff2'),
+       url('../fonts/tenon-v6.woff') format('woff');
+}
+@font-face {
+  font-family: 'bookmania';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url('../fonts/bookmania_v1.woff2') format('woff2'),
+       url('../fonts/bookmania_v1.woff') format('woff');
+}
+@font-face {
+  font-family: 'bookmania';
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url('../fonts/bookmania_v2.woff2') format('woff2'),
+       url('../fonts/bookmania_v2.woff') format('woff');
 }
 
 /* ---------- 2. Reset / base ---------- */
@@ -68,6 +187,8 @@ html {
 
 body {
   font-family: var(--zebu-font);
+  font-size: 1rem;
+  font-weight: 400;
   font-feature-settings: 'cv11', 'ss01';
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
@@ -84,12 +205,38 @@ body {
   background: transparent !important;
 }
 
-h1, h2, h3, h4, h5, h6 {
+h1, h2, h3 {
+  font-family: var(--zebu-font-secondary);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: 0;
+}
+
+h4, h5, h6 {
   font-family: var(--zebu-font);
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.15;
   margin: 0;
+}
+
+strong, b { font-weight: 700; }
+
+/* Tenon 600 — softer bold for form fields and consent / fine-print links */
+.v-field input,
+.v-field textarea,
+.v-field__input,
+.v-label,
+.zebu-consent,
+.zebu-consent a {
+  font-weight: 600;
+}
+
+/* Marquee / ticker uses the bold keyword only */
+.marquee-item,
+.marquee__track {
+  font-weight: bold;
 }
 
 p { margin: 0; }
@@ -104,8 +251,14 @@ a:hover { color: var(--zebu-primary); }
 img, svg { max-width: 100%; display: block; }
 
 ::selection {
-  background: rgba(11, 95, 255, 0.18);
-  color: var(--zebu-dark);
+  background: var(--zebu-primary-soft);
+  color: var(--zebu-primary);
+}
+
+.secondary-font, .c-secondary-font {
+  font-family: var(--zebu-font-secondary);
+  font-style: normal;
+  letter-spacing: -0.02em;
 }
 
 /* ---------- 3. Section primitives ---------- */
@@ -151,61 +304,75 @@ img, svg { max-width: 100%; display: block; }
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.18em;
+  font-size: 1.1rem;
+  font-weight: 60;
+  letter-spacing: .1em;
   text-transform: uppercase;
-  color: var(--zebu-primary);
-  margin-bottom: 18px;
-}
-.zebu-eyebrow::before {
-  content: '';
-  width: 22px;
-  height: 1px;
-  background: currentColor;
-  display: inline-block;
+  color: var(--zebu-text-body);
+  margin-bottom: 10px;
 }
 
+
 .zebu-section--dark .zebu-eyebrow {
-  color: #6EA0FF;
+  color: #6a93e8;
 }
 
 .zebu-heading {
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-family: var(--zebu-font-secondary);
+  font-weight: 500;
+  letter-spacing: -0.02em;
   line-height: 1.1;
-  font-size: clamp(1.4rem, 2vw, 2.4rem);
+  font-size: clamp(1.8rem, 3vw, 3.1rem);
   color: inherit;
-  max-width: 18ch;
+  margin-bottom: 1rem;
 }
 
 .zebu-heading--wide { max-width: none; }
 
 .zebu-subheading {
-  font-size: clamp(0.92rem, 0.95vw, 1.1rem);
-  color: var(--zebu-text-muted);
+  font-size: clamp(0.98rem, 2vw, 1.3rem);
+  color: var(--zebu-text-body);
   max-width: 56ch;
-  line-height: 1.65;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  font-weight: 450;
 }
 
 .zebu-display-num {
-  font-weight: 800;
+  font-family: var(--zebu-font-secondary);
+  font-weight: 700;
   letter-spacing: -0.04em;
   font-feature-settings: 'tnum';
 }
 
 .text-muted { color: var(--zebu-text-muted) !important; }
 
+/* Inline text highlights (used inside v-html copy) */
+.hl-brand {
+  font-weight: 700;
+  padding: 0 2px;
+  /* color: var(--zebu-primary); */
+  letter-spacing: -0.005em;
+}
+
+.hl-strike {
+  position: relative;
+  font-weight: 600;
+  color: var(--zebu-danger-alt);
+}
+
 /* ---------- 5. Cards & surfaces (no heavy shadows) ---------- */
 .zebu-card {
   background: var(--zebu-surface);
   border: 1px solid var(--zebu-border);
   border-radius: var(--zebu-radius);
+  box-shadow: var(--zebu-shadow-sm);
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
 .zebu-card:hover {
-  border-color: rgba(11, 95, 255, 0.4);
+  /* border-color: rgba(1, 64, 159, 0.4); */
+  border: 1px solid var(--zebu-border);
 }
 
 .zebu-card--cream {
@@ -220,7 +387,7 @@ img, svg { max-width: 100%; display: block; }
 }
 
 .zebu-card--dark:hover {
-  border-color: rgba(110, 160, 255, 0.6);
+  border-color: rgba(0, 95, 236, 0.6);
 }
 
 /* Used ONLY for the floating "next workshop" card in the hero */
@@ -230,10 +397,23 @@ img, svg { max-width: 100%; display: block; }
 
 /* ---------- 6. Pill button overrides for Vuetify ---------- */
 .v-btn.zebu-pill {
-  border-radius: 999px !important;
+  border-radius: 9999px !important;
   letter-spacing: 0 !important;
   text-transform: none !important;
-  font-weight: 600;
+  font-weight: 700;
+}
+
+/* Outline pill — matches the "Login" button on zebu.in */
+.v-btn.zebu-pill--outline {
+  background: var(--zebu-surface) !important;
+  color: var(--zebu-text) !important;
+  border: 1px solid var(--zebu-text) !important;
+}
+
+/* Yellow accent pill — matches the "Sign up" button on the hero */
+.v-btn.zebu-pill--accent {
+  background: var(--zebu-accent-yellow) !important;
+  color: var(--zebu-text) !important;
 }
 
 /* ---------- 7. Marquee ---------- */
@@ -282,17 +462,24 @@ img, svg { max-width: 100%; display: block; }
   border: 1px solid var(--zebu-border);
   border-radius: 999px;
   font-size: 0.85rem;
-  font-weight: 500;
+  font-family: var(--zebu-font);
+  font-weight: 60;
   cursor: pointer;
   background: var(--zebu-surface);
   color: var(--zebu-text);
   transition: all 0.15s ease;
 }
-.zebu-filter:hover { border-color: var(--zebu-primary); color: var(--zebu-primary); }
-.zebu-filter--active {
-  background: var(--zebu-dark);
+.zebu-filter:hover {
+  background: var(--zebu-primary-soft);
+  border-color: rgba(11, 95, 255, 0.32);
+  color: var(--zebu-primary);
+}
+.zebu-filter--active,
+.zebu-filter--active:hover {
+  background: var(--zebu-primary);
   color: #fff;
-  border-color: var(--zebu-dark);
+  border-color: var(--zebu-primary);
+  box-shadow: 0 4px 12px rgba(11, 95, 255, 0.22);
 }
 
 /* ---------- 9. Accessibility ---------- */

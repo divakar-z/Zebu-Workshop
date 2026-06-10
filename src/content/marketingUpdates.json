@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "title": "New webinar: Options strategies for volatile markets",
+    "body": "Join Anil Kumar this Saturday for a free 90-minute live session covering hedging, IV crush and adjustment rules.",
+    "category": "webinar",
+    "link_url": "#register",
+    "link_label": "Register free",
+    "starts_at": "2026-05-20T00:00:00+05:30",
+    "ends_at": "2026-06-15T00:00:00+05:30",
+    "is_active": true,
+    "show_in_banner": true
+  },
+  {
+    "id": 2,
+    "title": "Speaker added: Priya Menon joins the June cohort",
+    "body": "Quant trader with 12 years at a Mumbai prop desk. She will lead the systems & risk module.",
+    "category": "speaker",
+    "link_url": "#mentors",
+    "link_label": "Meet the mentors",
+    "starts_at": "2026-05-18T00:00:00+05:30",
+    "ends_at": "2026-06-30T00:00:00+05:30",
+    "is_active": true,
+    "show_in_banner": false
+  },
+  {
+    "id": 3,
+    "title": "Schedule update: June batch shifted to 8th–10th",
+    "body": "The June technical-analysis workshop has been moved one week later. All registered seats carry over automatically.",
+    "category": "schedule",
+    "link_url": "#upcoming",
+    "link_label": "View dates",
+    "starts_at": "2026-05-15T00:00:00+05:30",
+    "ends_at": "2026-06-10T00:00:00+05:30",
+    "is_active": true,
+    "show_in_banner": true
+  },
+  {
+    "id": 4,
+    "title": "Workshop highlight: May algo cohort closed with 92% attendance",
+    "body": "Recordings and templates have been shared. Next algo intake opens in July.",
+    "category": "highlight",
+    "link_url": null,
+    "link_label": null,
+    "starts_at": "2026-05-10T00:00:00+05:30",
+    "ends_at": "2026-07-01T00:00:00+05:30",
+    "is_active": true,
+    "show_in_banner": false
+  }
+]
