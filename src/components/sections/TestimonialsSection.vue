@@ -133,14 +133,19 @@ const accents = ['#0B5FFF', '#6EA0FF', '#0B1F4D', '#3B82F6', '#1E40AF']
 @media (max-width: 960px) {
   .t-grid > .t-card { flex-basis: calc((100% - 24px) / 2); }
 }
+@media (max-width: 960px) {
+  .t-name { font-size: 18px; }
+  .t-sub { font-size: 14px; }
+  .t-quote { font-size: 17px; line-height: 1.6; }
+}
 @media (max-width: 600px) {
   .t-grid { gap: 14px; }
-  .t-grid > .t-card { flex-basis: 85%; }
+  .t-grid > .t-card { flex-basis: 88%; }
   .t-media { width: 64px; height: 64px; }
   .t-head { gap: 12px; margin-bottom: 12px; }
-  .t-name { font-size: 1rem; }
-  .t-sub { font-size: 1rem; }
-  .t-quote { font-size: 1rem; line-height: 1.55; }
+  .t-name { font-size: 17px; }
+  .t-sub { font-size: 13px; }
+  .t-quote { font-size: 16px; line-height: 1.55; }
 }
 
 .t-nav {

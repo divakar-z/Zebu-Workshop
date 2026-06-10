@@ -882,24 +882,56 @@ const aboutSession = computed(() => {
     gap: 24px;
   }
   .wd-crumb {
-    font-size: 0.88rem;
+    font-size: 14px;
     flex-wrap: wrap;
     padding-inline: 16px;
     margin-bottom: 14px;
     margin-top: 4px;
   }
-  .wd-hero__title { font-size: clamp(1.4rem, 5.6vw, 2rem); }
-  .wd-hero__lede { font-size: 0.94rem; margin-top: 10px; }
+  .wd-hero__title { font-size: 32px; line-height: 1.15; }
+  .wd-hero__lede { font-size: 17px; line-height: 1.55; margin-top: 10px; }
   .wd-hero__tags { margin-bottom: 12px; }
+  .wd-tag { font-size: 12px; }
   .wd-mentor { margin-top: 18px; }
-  .wd-block__title { font-size: 1.25rem; }
-  .wd-block__text { font-size: 1rem; line-height: 1.6; }
+  .wd-mentor__name { font-size: 15px; }
+  .wd-mentor__role { font-size: 13px; }
+  .wd-block__title { font-size: 22px; }
+  .wd-block__text { font-size: 17px; line-height: 1.6; }
+  .wd-block__text--muted { font-size: 16px; }
   .wd-fact { padding: 14px 16px; }
-  .wd-fact__label { font-size: 0.86rem; }
-  .wd-fact__value { font-size: 1rem; }
+  .wd-fact__label { font-size: 14px; }
+  .wd-fact__value { font-size: 16px; }
+  .wd-learn__num { font-size: 16px; }
+  .wd-learn__text { font-size: 16px; line-height: 1.55; }
   .wd-instructor { padding: 18px; border-radius: 14px; }
-  .wd-instructor__bio { font-size: 0.95rem; margin-top: 14px; }
+  .wd-instructor__name { font-size: 19px; }
+  .wd-instructor__role { font-size: 14px; }
+  .wd-instructor__chip { font-size: 13px; }
+  .wd-instructor__bio { font-size: 16px; line-height: 1.6; margin-top: 14px; }
+  .wd-book__now, .wd-book__free { font-size: 26px; }
+  .wd-book__was { font-size: 15px; }
+  .wd-book__off { font-size: 13px; }
+  .wd-book__sub { font-size: 14px; }
+  .wd-book__cta { font-size: 16px; }
+  .wd-book__safe { font-size: 13px; }
   .wd-mobile-bar { padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
+  .wd-mobile-bar__now, .wd-mobile-bar__free { font-size: 18px; }
+  .wd-mobile-bar__was { font-size: 13px; }
+  .wd-mobile-bar__cta { font-size: 15px; }
+}
+
+@media (max-width: 600px) {
+  .wd-hero__title { font-size: 28px; }
+  .wd-hero__lede { font-size: 16px; }
+  .wd-block__title { font-size: 20px; }
+  .wd-block__text { font-size: 16px; }
+  .wd-block__text--muted { font-size: 15px; }
+  .wd-fact__label { font-size: 13px; }
+  .wd-fact__value { font-size: 15px; }
+  .wd-learn__text { font-size: 15px; }
+  .wd-instructor__name { font-size: 18px; }
+  .wd-instructor__bio { font-size: 15px; }
+  .wd-crumb { font-size: 13px; }
 }
 
 @media (max-width: 480px) {

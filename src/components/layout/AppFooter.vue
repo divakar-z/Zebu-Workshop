@@ -362,4 +362,27 @@ const contactInfo = [
   justify-content: space-between;
   gap: 8px 24px;
 }
+
+@media (max-width: 960px) {
+  .footer-container { padding-block: 48px 24px; }
+  .footer-heading { font-size: 17px; }
+  .footer-body { font-size: 16px; }
+  .footer-links a { font-size: 16px; }
+  .contact-list a { font-size: 16px; }
+  .reg-list li { font-size: 14px; }
+  .footer-meta { font-size: 14px; }
+  .footer-disclaimer { font-size: 14px; line-height: 1.6; margin-top: 36px; }
+}
+@media (max-width: 600px) {
+  .footer-container { padding-block: 36px 20px; }
+  .footer-heading { font-size: 16px; margin-bottom: 12px; }
+  .footer-body { font-size: 15px; }
+  .footer-links { gap: 10px; }
+  .footer-links a { font-size: 15px; }
+  .contact-list { margin-top: 16px; gap: 12px; }
+  .contact-list a { font-size: 15px; }
+  .reg-list li { font-size: 13px; }
+  .footer-meta { font-size: 13px; }
+  .footer-disclaimer { font-size: 13px; margin-top: 28px; }
+}
 </style>

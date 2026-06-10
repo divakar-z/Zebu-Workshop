@@ -206,9 +206,9 @@ function formatDate(iso) {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
+  font-size: 0.8rem;
+  font-weight: 70;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--zebu-text-muted);
 }
@@ -221,9 +221,9 @@ function formatDate(iso) {
 .next-card__title {
   margin-top: 10px;
   font-size: clamp(1rem, 1.1vw, 1.15rem);
-  font-weight: 700;
+  font-weight: 70;
   line-height: 1.32;
-  color: var(--zebu-dark);
+  color: var(--zebu-text);
   letter-spacing: -0.015em;
   font-family: var(--zebu-font);
 }
@@ -326,7 +326,7 @@ function formatDate(iso) {
   color: #1A1A1A;
   border-radius: 6px;
   font-size: 0.72rem;
-  font-weight: 800;
+  font-weight: 80;
   letter-spacing: 0.08em;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
 }

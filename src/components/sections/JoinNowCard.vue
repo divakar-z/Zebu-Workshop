@@ -225,4 +225,23 @@ async function onSubmit() {
   max-width: 32ch;
   margin-inline: auto;
 }
+
+@media (max-width: 960px) {
+  .zebu-input :deep(.v-field),
+  .zebu-input :deep(.v-field__input) { font-size: 16px; }
+  .zebu-input :deep(.v-field__input) { min-height: 46px; }
+  .form-label { font-size: 15px; }
+  .submit-btn { font-size: 16px; }
+  .join-card__title { font-size: 22px; }
+  .join-card__subtitle { font-size: 16px; }
+  .form-disclaimer { font-size: 13px; }
+  .success-title { font-size: 20px; }
+  .success-body { font-size: 16px; }
+}
+@media (max-width: 600px) {
+  .join-card__title { font-size: 20px; }
+  .join-card__subtitle { font-size: 15px; }
+  .form-label { font-size: 14px; }
+  .success-body { font-size: 15px; }
+}
 </style>

@@ -518,12 +518,28 @@ function resolveImage(name) {
     object-position: center 25%;
   }
   .webinar-card__date { top: 10px; left: 10px; padding: 4px 9px; }
-  .webinar-card__content { padding: 18px 18px 20px; gap: 10px; }
-  .webinar-title { font-size: 1.15rem; line-height: 1.3; }
-  .webinar-subtitle { font-size: 0.95rem; line-height: 1.55; }
-  .webinar-meta-row { margin-top: 4px; font-size: 0.9rem; }
-  .webinar-foot { padding-top: 6px; }
-  .webinar-price { font-size: 1.25rem; }
+  .webinar-card__date strong,
+  .webinar-card__date span { font-size: 13px; }
+  .webinar-card__content { padding: 16px 18px 18px; gap: 6px; }
+  .webinar-kind { font-size: 15px; }
+  .webinar-title { font-size: 20px; line-height: 1.3; }
+  .webinar-subtitle { font-size: 17px; line-height: 1.5; }
+  .webinar-meta-row { margin-top: 4px !important; font-size: 15px; padding-top: 0; }
+  .webinar-foot { padding-top: 4px; margin-top: 0; }
+  .webinar-price { font-size: 22px; }
+  .view-all-link { font-size: 16px; }
+  .webinars-header .section-head { margin-bottom: 8px; }
+  .webinars-header :deep(.zebu-heading) { margin-bottom: 8px; }
+  .webinars-header :deep(.zebu-subheading) { margin-bottom: 4px; }
+  .webinars-header :deep(.zebu-eyebrow) { margin-bottom: 4px; }
+  .view-all-row { margin: 4px 0 8px; }
+}
+@media (max-width: 600px) {
+  .webinar-title { font-size: 19px; }
+  .webinar-subtitle { font-size: 16px; }
+  .webinar-kind { font-size: 14px; }
+  .webinar-meta-row { font-size: 14px; }
+  .webinar-price { font-size: 20px; }
 }
 @media (min-width: 601px) and (max-width: 960px) {
   .webinars-card { padding: 32px 20px 36px; }

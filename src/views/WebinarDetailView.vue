@@ -808,23 +808,55 @@ const aboutSession = computed(() => {
     gap: 24px;
   }
   .wb-crumb {
-    font-size: 0.88rem;
+    font-size: 14px;
     flex-wrap: wrap;
     padding-inline: 16px;
     margin-bottom: 14px;
     margin-top: 4px;
   }
-  .wb-hero__title { font-size: clamp(1.4rem, 5.6vw, 2rem); padding-right: 90px; }
-  .wb-hero__lede { font-size: 0.94rem; margin-top: 10px; }
+  .wb-hero__title { font-size: 32px; line-height: 1.15; padding-right: 90px; }
+  .wb-hero__lede { font-size: 17px; line-height: 1.55; margin-top: 10px; }
   .wb-hero__tags { margin-bottom: 12px; max-width: calc(100% - 90px); }
+  .wb-tag { font-size: 12px; }
   .wb-mentor { margin-top: 18px; }
-  .wb-block__title { font-size: 1.25rem; }
-  .wb-block__text { font-size: 1rem; line-height: 1.6; }
+  .wb-mentor__name { font-size: 15px; }
+  .wb-mentor__role { font-size: 13px; }
+  .wb-block__title { font-size: 22px; }
+  .wb-block__text { font-size: 17px; line-height: 1.6; }
+  .wb-block__text--muted { font-size: 16px; }
   .wb-fact { padding: 14px 16px; }
-  .wb-fact__label { font-size: 0.86rem; }
-  .wb-fact__value { font-size: 1rem; }
+  .wb-fact__label { font-size: 14px; }
+  .wb-fact__value { font-size: 16px; }
+  .wb-learn__num { font-size: 16px; }
+  .wb-learn__text { font-size: 16px; line-height: 1.55; }
   .wb-instructor { padding: 18px; border-radius: 14px; }
-  .wb-instructor__bio { font-size: 0.95rem; margin-top: 14px; }
+  .wb-instructor__name { font-size: 19px; }
+  .wb-instructor__role { font-size: 14px; }
+  .wb-instructor__chip { font-size: 13px; }
+  .wb-instructor__bio { font-size: 16px; line-height: 1.6; margin-top: 14px; }
+  .wb-book__now, .wb-book__free { font-size: 26px; }
+  .wb-book__was { font-size: 15px; }
+  .wb-book__off { font-size: 13px; }
+  .wb-book__sub { font-size: 14px; }
+  .wb-book__cta { font-size: 16px; }
+  .wb-book__safe { font-size: 13px; }
+  .wb-mobile-bar__now, .wb-mobile-bar__free { font-size: 18px; }
+  .wb-mobile-bar__was { font-size: 13px; }
+  .wb-mobile-bar__cta { font-size: 15px; }
+}
+
+@media (max-width: 600px) {
+  .wb-hero__title { font-size: 28px; padding-right: 80px; }
+  .wb-hero__lede { font-size: 16px; }
+  .wb-block__title { font-size: 20px; }
+  .wb-block__text { font-size: 16px; }
+  .wb-block__text--muted { font-size: 15px; }
+  .wb-fact__label { font-size: 13px; }
+  .wb-fact__value { font-size: 15px; }
+  .wb-learn__text { font-size: 15px; }
+  .wb-instructor__name { font-size: 18px; }
+  .wb-instructor__bio { font-size: 15px; }
+  .wb-crumb { font-size: 13px; }
 }
 
 @media (max-width: 480px) {

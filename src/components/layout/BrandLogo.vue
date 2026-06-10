@@ -45,4 +45,14 @@ defineProps({
   font-weight: 400;
   color: var(--zebu-text-muted, #5b6478);
 }
+
+@media (max-width: 960px) {
+  .brand-logo { gap: 10px; }
+  .brand-logo__mark { width: 34px; height: 34px; font-size: 16px; }
+  .brand-logo__name { font-size: 17px; }
+}
+@media (max-width: 600px) {
+  .brand-logo__mark { width: 32px; height: 32px; font-size: 15px; }
+  .brand-logo__name { font-size: 16px; }
+}
 </style>

@@ -526,7 +526,7 @@ function resolveImage(name) {
     display: block;
     min-height: 0;
   }
-  .page-banner-wrap { padding-left: 0 !important; padding-right: 0 !important; max-width: 100% !important; }
+  .page-banner-wrap { padding: 0 !important; max-width: 100% !important; }
   .page-banner { border-radius: 0; padding: clamp(28px, 8vw, 56px) clamp(20px, 5vw, 32px); }
   .webinars-body { padding-inline: 16px !important; padding-bottom: 48px; }
   .webinars-list { grid-template-columns: 1fr; gap: 16px; }
@@ -550,12 +550,29 @@ function resolveImage(name) {
   }
   .webinar-card__img--ph { position: relative; }
   .webinar-card__date { top: 10px; left: 10px; padding: 4px 9px; }
-  .webinar-card__content { padding: 18px 18px 20px; gap: 10px; }
-  .webinar-title { font-size: 1.15rem; line-height: 1.3; }
-  .webinar-subtitle { font-size: 0.95rem; line-height: 1.55; }
-  .webinar-meta-row { margin-top: 4px; font-size: 0.9rem; }
-  .webinar-foot { padding-top: 6px; }
-  .webinar-price { font-size: 1.25rem; }
+  .webinar-card__date strong,
+  .webinar-card__date span { font-size: 13px; }
+  .webinar-card__content { padding: 16px 18px 18px; gap: 6px; }
+  .webinar-kind { font-size: 15px; }
+  .webinar-title { font-size: 20px; line-height: 1.3; }
+  .webinar-subtitle { font-size: 17px; line-height: 1.5; }
+  .webinar-meta-row { margin-top: 4px !important; font-size: 15px; padding-top: 0; }
+  .webinar-foot { padding-top: 4px; margin-top: 0; }
+  .webinar-price { font-size: 22px; }
+  .page-title { font-size: 32px; }
+  .page-subtitle { font-size: 17px; }
+  .breadcrumb { font-size: 14px; }
+  .filters-row :deep(.zebu-filter) { font-size: 15px; }
+}
+@media (max-width: 600px) {
+  .webinar-title { font-size: 19px; }
+  .webinar-subtitle { font-size: 16px; }
+  .webinar-kind { font-size: 14px; }
+  .webinar-meta-row { font-size: 14px; }
+  .webinar-price { font-size: 20px; }
+  .page-title { font-size: 28px; }
+  .page-subtitle { font-size: 16px; }
+  .breadcrumb { font-size: 13px; }
 }
 @media (min-width: 601px) and (max-width: 960px) {
   .webinars-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }

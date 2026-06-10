@@ -526,7 +526,7 @@ function resolveImage(name) {
     display: block;
     min-height: 0;
   }
-  .page-banner-wrap { padding-left: 0 !important; padding-right: 0 !important; max-width: 100% !important; }
+  .page-banner-wrap { padding: 0 !important; max-width: 100% !important; }
   .page-banner { border-radius: 0; padding: clamp(28px, 8vw, 56px) clamp(20px, 5vw, 32px); }
   .workshops-body { padding-inline: 16px !important; padding-bottom: 48px; }
   .workshops-list { grid-template-columns: 1fr; gap: 16px; }
@@ -550,22 +550,40 @@ function resolveImage(name) {
   }
   .workshop-card__img--ph { position: relative; }
   .workshop-card__date { top: 10px; left: 10px; padding: 4px 9px; }
+  .workshop-card__date strong,
+  .workshop-card__date span { font-size: 13px; }
   .workshop-card__content { padding: 18px 18px 20px; gap: 10px; }
   .workshop-card__head { gap: 8px; }
-  .workshop-cat { font-size: 1rem; }
-  .workshop-title { font-size: 1.15rem; line-height: 1.3; }
+  .workshop-cat { font-size: 15px; }
+  .workshop-title { font-size: 20px; line-height: 1.3; }
   .workshop-subtitle {
-    font-size: 0.95rem;
-    line-height: 1.5;
+    font-size: 17px;
+    line-height: 1.55;
     display: -webkit-box;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
     line-clamp: 2;
     overflow: hidden;
   }
-  .workshop-meta-row { margin-top: 4px; font-size: 0.9rem; }
-  .workshop-price { padding-top: 6px; }
-  .price-now, .price-free { font-size: 1.25rem; }
+  .workshop-meta-row { margin-top: 10px; font-size: 15px; }
+  .workshop-price { padding-top: 6px; margin-top: 4px; }
+  .price-now, .price-free { font-size: 22px; }
+  .price-was { font-size: 15px; }
+  .page-title { font-size: 32px; }
+  .page-subtitle { font-size: 17px; }
+  .breadcrumb { font-size: 14px; }
+  .filters-row :deep(.zebu-filter) { font-size: 15px; }
+}
+@media (max-width: 600px) {
+  .workshop-title { font-size: 19px; }
+  .workshop-subtitle { font-size: 16px; }
+  .workshop-cat { font-size: 14px; }
+  .workshop-meta-row { font-size: 14px; }
+  .price-now, .price-free { font-size: 20px; }
+  .price-was { font-size: 14px; }
+  .page-title { font-size: 28px; }
+  .page-subtitle { font-size: 16px; }
+  .breadcrumb { font-size: 13px; }
 }
 @media (min-width: 601px) and (max-width: 960px) {
   .workshops-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }

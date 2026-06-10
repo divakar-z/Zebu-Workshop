@@ -182,15 +182,21 @@ function watchUrl(id) {
 @media (max-width: 1100px) {
   .module-grid > .module-card { flex-basis: calc((100% - 20px) / 2); }
 }
+@media (max-width: 960px) {
+  .module-cat { font-size: 15px; }
+  .module-title { font-size: 17px; line-height: 1.3; min-height: 0; }
+  .module-meta { font-size: 14px; margin-top: 4px; }
+  .module-duration { font-size: 13px; padding: 2px 8px; }
+}
 @media (max-width: 600px) {
-  .module-grid { gap: 12px; }
-  .module-grid > .module-card { flex-basis: calc((100% - 12px) / 2); }
-  .module-body { padding: 10px 10px 12px; }
-  .module-cat { font-size: 1rem; letter-spacing: -0.005em; }
-  .module-title { font-size: 1rem; }
-  .module-meta { font-size: 1rem; }
-  .module-duration { font-size: 1rem; padding: 2px 7px; }
-  .module-play { width: clamp(36px, 9vw, 52px); height: clamp(36px, 9vw, 52px); }
+  .module-grid { gap: 14px; }
+  .module-grid > .module-card { flex-basis: 88%; }
+  .module-body { padding: 14px 16px 16px; gap: 8px; }
+  .module-cat { font-size: 14px; letter-spacing: -0.005em; }
+  .module-title { font-size: 17px; line-height: 1.3; }
+  .module-meta { font-size: 14px; margin-top: 4px; }
+  .module-duration { font-size: 13px; padding: 2px 8px; }
+  .module-play { width: 52px; height: 52px; }
 }
 
 .module-nav {

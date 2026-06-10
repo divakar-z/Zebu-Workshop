@@ -189,16 +189,19 @@ margin-top: -60px; }
 }
 
 @media (max-width: 960px) {
-  .step-img-wrap { height: 130px; }
+  .step-img-wrap { height: 160px; }
+  .step-title { font-size: 22px; line-height: 1.3; }
+  .step-num { font-size: 26px; }
+  .step-text { font-size: 18px; line-height: 1.55; }
 }
 
 @media (max-width: 600px) {
-  .step-list { gap: 10px; }
-  .step-card { padding: 14px 12px; min-height: 0; gap: 8px; }
-  .step-head { padding-bottom: 10px; gap: 10px; }
-  .step-img-wrap { height: 100px; border-radius: 10px; }
-  .step-title { font-size: 0.86rem; line-height: 1.25; }
-  .step-num { font-size: 1.2rem; }
-  .step-text { font-size: 0.78rem; padding-bottom: 4px; }
+  .step-list { grid-template-columns: 1fr; gap: 12px; }
+  .step-card { padding: 18px 16px; min-height: 0; gap: 12px; }
+  .step-head { padding-bottom: 12px; gap: 12px; }
+  .step-img-wrap { height: 180px; border-radius: 12px; }
+  .step-title { font-size: 20px; line-height: 1.3; }
+  .step-num { font-size: 24px; }
+  .step-text { font-size: 17px; line-height: 1.55; }
 }
 </style>

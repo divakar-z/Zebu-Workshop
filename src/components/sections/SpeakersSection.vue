@@ -124,7 +124,7 @@ const { scrollByViewport: scrollByCards } = useDragScroll(trackRef)
 }
 @media (max-width: 600px) {
   .speakers-track { gap: 14px; }
-  .speakers-track > .speaker-card { flex-basis: 78%; }
+  .speakers-track > .speaker-card { flex-basis: 88%; }
 }
 
 .speakers-nav {
@@ -242,18 +242,20 @@ const { scrollByViewport: scrollByCards } = useDragScroll(trackRef)
   font-feature-settings: 'tnum';
 }
 
+@media (max-width: 960px) {
+  .speaker-name { font-size: 19px; }
+  .speaker-role { font-size: 15px; }
+  .speaker-bio { font-size: 17px; line-height: 1.55; }
+  .speaker-tag { font-size: 12px; }
+}
 @media (max-width: 600px) {
-  .speaker-card > :not(.speaker-photo) { padding-left: 12px; padding-right: 12px; }
-  .speaker-card > :last-child { padding-bottom: 14px; }
-  .speaker-photo { margin-bottom: 10px; }
-  .speaker-name { font-size: clamp(0.8rem, 2.6vw, 1rem); }
-  .speaker-role { font-size: clamp(0.68rem, 2.1vw, 0.85rem); }
-  .speaker-bio {
-    margin-top: 8px;
-    font-size: clamp(0.72rem, 2.3vw, 0.9rem);
-    line-height: 1.5;
-  }
+  .speaker-card > :not(.speaker-photo) { padding-left: 16px; padding-right: 16px; }
+  .speaker-card > :last-child { padding-bottom: 16px; }
+  .speaker-photo { margin-bottom: 12px; }
+  .speaker-name { font-size: 18px; }
+  .speaker-role { font-size: 14px; }
+  .speaker-bio { margin-top: 8px; font-size: 16px; line-height: 1.55; }
   .speaker-tags { margin-top: 12px; gap: 4px; }
-  .speaker-tag { font-size: clamp(0.56rem, 1.8vw, 0.68rem); padding: 3px 6px; }
+  .speaker-tag { font-size: 11px; padding: 3px 6px; }
 }
 </style>

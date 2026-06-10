@@ -797,15 +797,38 @@ function backToForm() {
   font-size: 0.88rem;
 }
 
+@media (max-width: 960px) {
+  .zebu-input :deep(.v-field),
+  .zebu-input :deep(.v-field__input),
+  .zebu-input :deep(.v-field__prefix) { font-size: 16px; }
+  .zebu-input :deep(.v-field__input) { min-height: 46px; }
+  .form-label { font-size: 15px; }
+  .submit-btn { font-size: 16px; }
+  .price-chip__label { font-size: 15px; }
+  .price-chip__price { font-size: 17px; }
+  .form-disclaimer { font-size: 13px; }
+}
 @media (max-width: 600px) {
   .register-card__left {
     padding: 16px 18px;
   }
-  .register-card__left .zebu-eyebrow { font-size: 0.7rem; }
-  .register-card__title { font-size: 1.1rem; margin-top: 4px; }
+  .register-card__left .zebu-eyebrow { font-size: 13px; }
+  .register-card__title { font-size: 20px; margin-top: 4px; }
   .register-card__subtitle,
   .benefit-list,
   .social-proof,
   .register-assurance { display: none; }
+  .form-label { font-size: 14px; }
+  .price-chip__label { font-size: 14px; }
+  .price-chip__price { font-size: 16px; }
+  .success-title { font-size: 20px; }
+  .success-body { font-size: 16px; }
+  .success-body--muted { font-size: 14px; }
+  .payment-title { font-size: 19px; }
+  .payment-subtitle { font-size: 15px; }
+  .payment-row { font-size: 15px; }
+  .payment-row--total .payment-row__label,
+  .payment-row--total .payment-row__value { font-size: 16px; }
+  .payment-trust { font-size: 13px; }
 }
 </style>

@@ -57,7 +57,10 @@ const items = computed(() => content.whyZebu)
   padding: 40px;
 }
 @media (max-width: 960px) {
-  .why-panel { padding: 0; margin-top: 0; }
+  .why-panel { padding: 28px 0 0; margin-top: 0; }
+}
+@media (max-width: 600px) {
+  .why-panel { padding-top: 20px; }
 }
 
 .section-head { margin-bottom: 32px; }
@@ -149,12 +152,18 @@ const items = computed(() => content.whyZebu)
   color: #444;
 }
 
+@media (max-width: 960px) {
+  .reason-title { font-size: 20px; line-height: 1.3; }
+  .reason-body { font-size: 17px; line-height: 1.55; }
+  .reason-num { font-size: 14px; }
+}
 @media (max-width: 600px) {
   .reason-card { padding: 20px; min-height: 0; }
   .reason-head { margin-bottom: 16px; }
   .reason-icon, .reason-illustration { width: 40px; height: 40px; }
-  .reason-title { font-size: 1rem; }
-  .reason-body { font-size: 1rem; }
+  .reason-title { font-size: 18px; line-height: 1.3; }
+  .reason-body { font-size: 16px; line-height: 1.55; }
+  .reason-num { font-size: 13px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

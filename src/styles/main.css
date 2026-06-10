@@ -338,6 +338,20 @@ img, svg { max-width: 100%; display: block; }
   font-weight: 450;
 }
 
+/* Responsive typography — tablet */
+@media (max-width: 960px) {
+  .zebu-heading { font-size: 38px; line-height: 1.15; }
+  .zebu-subheading { font-size: 19px; line-height: 1.55; }
+  .zebu-eyebrow { font-size: 17px; }
+}
+
+/* Responsive typography — mobile */
+@media (max-width: 600px) {
+  .zebu-heading { font-size: 30px; line-height: 1.2; }
+  .zebu-subheading { font-size: 17px; line-height: 1.55; }
+  .zebu-eyebrow { font-size: 15px; }
+}
+
 .zebu-display-num {
   font-family: var(--zebu-font-secondary);
   font-weight: 700;

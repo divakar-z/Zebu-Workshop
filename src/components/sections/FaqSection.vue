@@ -75,4 +75,14 @@ const items = computed(() => content.faqs)
   line-height: 1.7;
   color: var(--zebu-text);
 }
+
+@media (max-width: 960px) {
+  .faq-list { width: 100%; }
+  .faq-panels :deep(.v-expansion-panel-title) { font-size: 18px; padding-block: 20px; }
+  .faq-answer { font-size: 17px; line-height: 1.6; padding-left: 16px; }
+}
+@media (max-width: 600px) {
+  .faq-panels :deep(.v-expansion-panel-title) { font-size: 17px; padding-block: 18px; }
+  .faq-answer { font-size: 16px; line-height: 1.6; padding-left: 12px; }
+}
 </style>
